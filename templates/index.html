@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Attendance Report Generator</h1>
+            <p class="subtitle">AI-Powered Attendance Analysis & Reporting</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="card">
+                    <h2>Upload Attendance File</h2>
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="organization_name">Organization Name (Optional)</label>
+                            <input type="text" id="organization_name" name="organization_name" placeholder="e.g., ABC School">
+                        </div>
+                        
+                        <div class="file-upload-area" id="dropZone">
+                            <input type="file" id="fileInput" name="file" accept=".xlsx,.xls" hidden>
+                            <div class="upload-icon">📁</div>
+                            <p class="upload-text">Drag & drop your Excel file here</p>
+                            <p class="upload-subtext">or click to browse</p>
+                            <p class="file-info">Supported formats: .xlsx, .xls</p>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="uploadBtn">
+                            <span class="btn-text">Generate Report</span>
+                            <span class="btn-loader hidden">Processing...</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">👥</div>
+                        <div class="card-content">
+                            <h3>Total Students</h3>
+                            <p class="card-value" id="totalStudents">0</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <h3>Average Attendance</h3>
+                            <p class="card-value" id="averageAttendance">0%</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">⚠️</div>
+                        <div class="card-content">
+                            <h3>Below 75%</h3>
+                            <p class="card-value" id="below75">0</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">🏆</div>
+                        <div class="card-content">
+                            <h3>Highest Attendance</h3>
+                            <p class="card-value" id="highestAttendance">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis -->
+                <div class="card ai-card">
+                    <h2>🤖 AI Attendance Analysis</h2>
+                    <p id="aiAnalysis">Loading AI analysis...</p>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-container">
+                    <div class="card chart-card">
+                        <h2>Attendance Distribution</h2>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="card chart-card">
+                        <h2>Attendance by Student</h2>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Download Section -->
+                <div class="card download-section">
+                    <h2>Download Reports</h2>
+                    <div class="download-buttons">
+                        <button class="btn btn-success" id="downloadExcel">
+                            <span>📊 Download Excel</span>
+                        </button>
+                        <button class="btn btn-danger" id="downloadPdf">
+                            <span>📄 Download PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Table -->
+                <div class="card table-card">
+                    <h2>Student Attendance Details</h2>
+                    <div class="table-responsive">
+                        <table id="studentTable">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Attendance %</th>
+                                    <th>Remark</th>
+                                    <th>AI Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Attendance Report Generator. Built with ❤️ using Flask & AI.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
